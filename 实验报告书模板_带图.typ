@@ -1,12 +1,13 @@
+#import "@preview/cuti:0.4.0": fakebold, show-cn-fakebold
 #set document(title: "学生实验报告书", author: "")
-
+#show: show-cn-fakebold
 // 这里是第一页的代码：封面
 // page_1
 #page(
   paper: "a4",
   margin: (top: 20mm, bottom: 15mm, left: 31.7mm, right: 23.7mm),
 )[
-  #set text(font: ("SimSun", "Noto Serif CJK SC"), size: 10.5pt, lang: "zh")
+  #set text(font: ("SimSun", "SimHei"), size: 10.5pt, lang: "zh")
   #set par(leading: 4.3pt, spacing: 0pt, justify: false)
 
   // 封面填写项，可直接修改引号内的文字。
@@ -27,18 +28,18 @@
       stroke: 0.5pt,
       align: center + horizon,
       inset: 2pt,
-      text(font: "Noto Sans CJK SC")[学生学号], [#学号], text(font: "Noto Sans CJK SC")[实验课成绩], [#实验课成绩],
+      text(font: "SimHei")[学生学号], [#学号], text(font: "SimHei")[实验课成绩], [#实验课成绩],
     )
   ]
   #place(top + left, dy: 54.5mm, dx: -31.7mm)[
     #block(width: 210mm)[
-      #align(center)[#text(size: 26pt, weight: "bold")[武汉理工大学]]
+      #align(center)[#image("assets/Pasted image.png", width: 59.2667mm)]
       #v(7mm)
       #align(center)[#text(size: 24pt, weight: "bold")[学 生 实 验 报 告 书]]
     ]
   ]
   #place(top + left, dx: 11mm, dy: 141mm)[
-    #set text(font: "Noto Sans CJK SC", size: 15pt, weight: "bold")
+    #set text(font: "SimSun", size: 15pt, weight: "bold")
     #table(
       columns: (37mm, 70mm),
       rows: (11mm,) * 5,
@@ -62,12 +63,12 @@
   paper: "a4",
   margin: (top: 20mm, bottom: 15mm, left: 31.7mm, right: 23.7mm),
 )[
-  #set text(font: ("SimSun", "Noto Serif CJK SC"), size: 10.5pt, lang: "zh")
+  #set text(font: ("SimSun", "SimHei"), size: 10.5pt, lang: "zh")
   #set par(leading: 4.3pt, spacing: 4.3pt, justify: false)
 
   #let 课程名称 = ""
   #block(below: 2mm)[
-    #text(font: "Noto Sans CJK SC", size: 15pt)[实验课程名称：]
+    #text(font: "SimHei", size: 15pt)[实验课程名称：]
     #underline(offset: 3pt)[#text(size: 15pt)[#课程名称#h(30mm)]]
   ]
   // 信息表与下面的正文属于同一个方框，跨页后继续绘制边框。
@@ -78,15 +79,15 @@
       stroke: 0.5pt,
       inset: 2pt,
       align: center + horizon,
-      [#set text(font: "Noto Sans CJK SC"); 实验项目名称],
-      table.cell(colspan: 3)[#set text(font: "Noto Sans CJK SC"); 基于华为云的系统分析],
-      [#set text(font: "Noto Sans CJK SC"); 实验成绩], [],
-      [#set text(font: "Noto Sans CJK SC"); 实验者], [],
-      [#set text(font: "Noto Sans CJK SC"); 专业班级], [],
-      [#set text(font: "Noto Sans CJK SC"); 组别], [],
-      [#set text(font: "Noto Sans CJK SC"); 同组者], table.cell(colspan: 3)[],
-      [#set text(font: "Noto Sans CJK SC"); 实验日期],
-      [#set text(font: "Noto Sans CJK SC"); 年  月  日],
+      [#set text(font: "SimHei"); 实验项目名称],
+      table.cell(colspan: 3)[#set text(font: "SimHei"); 这里写名称],
+      [#set text(font: "SimHei"); 实验成绩], [],
+      [#set text(font: "SimHei"); 实验者], [],
+      [#set text(font: "SimHei"); 专业班级], [],
+      [#set text(font: "SimHei"); 组别], [],
+      [#set text(font: "SimHei"); 同组者], table.cell(colspan: 3)[],
+      [#set text(font: "SimHei"); 实验日期],
+      [#set text(font: "SimHei"); 年  月  日],
     )
     #block(breakable: true, inset: (x: 2mm, y: 3mm), above: 0pt, below: 0pt)[
       // 从这里开始直接写正文；空行分段，反斜杠强制换行。
@@ -104,7 +105,7 @@
         justify: false,
       )
       #block(above: 0pt, below: 6mm, sticky: true)[
-        #text(font: "Noto Sans CJK SC", size: 15pt)[
+        #text(font: "SimHei", size: 15pt)[
           第一部分：实验分析与设计
         ]（可加页）
       ]// 标题单独写
@@ -121,7 +122,7 @@
       \ \
       // 在下面填写正文。
       #block(above: 0pt, below: 6mm, sticky: true)[
-        #text(font: "Noto Sans CJK SC", size: 15pt)[
+        #text(font: "SimHei", size: 15pt)[
           第二部分：实验调试与结果分析
         ]（可加页）
       ]// 标题单独写
